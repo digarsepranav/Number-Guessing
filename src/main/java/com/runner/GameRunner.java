@@ -27,9 +27,30 @@ public class GameRunner implements CommandLineRunner {
         System.out.println();
 
         Scanner sc = new Scanner(System.in);
-        System.out.println("Choose the difficulty: 1. EASY, 2. MEDIUM, 3. HARD");
 
-        int n = sc.nextInt();
+        int n = 0;
+        boolean validN = false;
+        while(!validN) {
+            System.out.println("Choose the difficulty: 1. EASY, 2. MEDIUM, 3. HARD");
+
+            if (!sc.hasNext()) {
+                System.out.println("Input stream is closed. Exiting the game ");
+                return;
+            }
+            if (sc.hasNextInt()) {
+                n = sc.nextInt();
+                if (n > 0 && n < 4) {
+                    validN = true;
+                }
+                else {
+                    System.out.println("Choose between 1 to 3");
+                }
+            }
+            else {
+                System.out.println("Choose 1/2/3 only! ");
+                sc.next();
+            }
+        }
         String choice = switch (n) {
             case 1 -> "EASY";
             case 2 -> "MEDIUM";
@@ -52,6 +73,10 @@ public class GameRunner implements CommandLineRunner {
             boolean valid = false;
             while (!valid) {
                 System.out.println("Enter your guess : ");
+                if (!sc.hasNext()) {
+                    System.out.println("Input stream closed. Exiting game.");
+                    return;
+                }
                 if (sc.hasNextInt()) {
                     guess = sc.nextInt();
                     if (guess >= 1 && guess <= 100) {
